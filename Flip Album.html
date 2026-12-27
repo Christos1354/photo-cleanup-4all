@@ -3,6 +3,7 @@
 <head>
 <!-- Christos S Magides · Έκδοση 13-10-2026 11:30 · All rights reserved -->
 <meta charset="UTF-8">
+<script>/* 27-12-2026: ανοίγει στα ελληνικά. Κύπρος, Ελλάδα ή συσκευή στα ελληνικά: σε κάθε νέο άνοιγμα. Αλλού: κρατά τη γλώσσα που διάλεξε ο ίδιος ο επισκέπτης */(function(){try{var z='';try{z=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}var home=/Nicosia|Famagusta|Athens/.test(z)||/^el/i.test((navigator.languages&&navigator.languages[0])||navigator.language||''),K={'flipAlbumLang':'el'};for(var k in K){if(sessionStorage.getItem('anoigma-'+k))continue;sessionStorage.setItem('anoigma-'+k,'1');if(home||localStorage.getItem(k)===null)localStorage.setItem(k,K[k])}}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Flip Album</title>
 <script>
@@ -421,7 +422,7 @@ const translations = {
     groupByPersonThisFolder: n => `🧑 Group faces in this folder (${n} photos)`
   }
 };
-let currentLang = (function(){ try{ const v = localStorage.getItem('flipAlbumLang'); if (v === 'el' || v === 'en') return v; }catch(e){} return /^el/i.test(navigator.language || 'el') ? 'el' : 'en'; })(); // 13-10-2026: γλώσσα επισκέπτη
+let currentLang = (function(){ try{ const v = localStorage.getItem('flipAlbumLang'); if (v === 'el' || v === 'en') return v; }catch(e){} return 'el'; })(); // 27-12-2026: πρώτα ελληνικά
 function t(key, ...args){
   const val = translations[currentLang][key];
   return typeof val === 'function' ? val(...args) : val;
